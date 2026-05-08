@@ -1,0 +1,447 @@
+# Premium Birthday Website (No Confetti)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Keyuri 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    background: url('paper.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: 'Dancing Script', cursive;
+    overflow: hidden;
+    height: 100vh;
+    position: relative;
+}
+
+/* OVERLAY */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.15);
+    backdrop-filter: blur(8px);
+    z-index: 0;
+}
+
+/* FLOATING HEARTS */
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hearts span {
+    position: absolute;
+    bottom: -50px;
+    font-size: 25px;
+    animation: floatHearts linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatHearts {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ENVELOPE */
+#envelope {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    text-align: center;
+    z-index: 10;
+}
+
+#envelope img {
+    width: 180px;
+    transition: 0.6s ease;
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.5));
+}
+
+#envelope:hover img {
+    transform: scale(1.1) rotate(-3deg);
+}
+
+#envelope p {
+    margin-top: 15px;
+    font-size: 34px;
+    color: #222;
+    text-shadow: none;
+}
+
+/* MESSAGE */
+#message {
+    display: none;
+    position: absolute;
+    top: 8%;
+    width: 68%;
+    left: 16%;
+    font-size: 28px;
+    line-height: 1.8;
+    color: #111;
+    white-space: pre-line;
+    text-align: center;
+    z-index: 100;
+    background: rgba(245, 232, 216, 0.92);
+    padding: 35px;
+    border-radius: 30px;
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 0 40px rgba(0,0,0,0.1);
+    animation: fadeIn 1.5s ease;
+}
+
+/* SLIDESHOW */
+#slideshow {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+#slide {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255,255,255,0.6);
+    animation: zoomFade 3s ease-in-out;
+    transition: 1s;
+}
+
+/* FINAL PAGE */
+#finalPage {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('paper.jpg');
+    background-size: cover;
+    background-position: center;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    animation: fadeIn 2s ease;
+    z-index: 50;
+}
+
+.finalText {
+    font-size: 56px;
+    color: #f8ede3;
+    text-shadow: 0 0 10px rgba(0,0,0,0.25);
+}
+
+.heart {
+    color: #ff6b81;
+    font-size: 70px;
+    animation: pulse 1s infinite alternate;
+    cursor: pointer;
+    margin: 20px 0;
+    filter: drop-shadow(0 0 15px rgba(255,107,129,0.6));
+}
+
+.signature {
+    font-size: 34px;
+    margin-top: 20px;
+    color: #f3dfcd;
+    opacity: 0;
+    animation: appear 3s forwards;
+    animation-delay: 2s;
+}
+
+.heartText {
+    font-size: 28px;
+    color: #f3dfcd;
+    margin-top: 25px;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 1s;
+    width: 70%;
+    line-height: 1.6;
+}
+
+/* ANIMATIONS */
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes appear {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes zoomFade {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+#message{
+    width:90%;
+    left:5%;
+    font-size:22px;
+    padding:20px;
+}
+
+#slide{
+    width:90%;
+    height:60%;
+}
+
+.finalText{
+    font-size:42px;
+}
+
+.signature,
+.heartText{
+    font-size:24px;
+}
+
+#envelope img{
+    width:140px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<div class="hearts" id="hearts"></div>
+
+<!-- ENVELOPE -->
+<div id="envelope" onclick="start()">
+    <img src="tulip.png.jpg">
+    <p>Open this 💌</p>
+</div>
+
+<!-- MESSAGE -->
+<div id="message"></div>
+
+<!-- SLIDESHOW -->
+<div id="slideshow">
+    <img id="slide" src="pic1.jpg.jpeg">
+</div>
+
+<!-- FINAL PAGE -->
+<div id="finalPage">
+    <div class="finalText">From Nayan</div>
+
+    <div class="heart" onclick="readHeart()">❤️</div>
+
+    <div class="finalText">To Keyuri</div>
+
+    <div class="signature">Forever Yours, Miss you 💌</div>
+
+    <div id="heartMessage" class="heartText"></div>
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+
+// FLOATING HEARTS
+const heartsContainer = document.getElementById("hearts");
+
+for(let i = 0; i < 20; i++) {
+    let heart = document.createElement("span");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (6 + Math.random() * 8) + "s";
+    heart.style.fontSize = (20 + Math.random() * 25) + "px";
+    heartsContainer.appendChild(heart);
+}
+
+// MESSAGE
+const text = `Happy 19th Birthday, Keyuri 🎂💖
+
+It honestly feels so unreal how everything started on 24th August 2022…
+and now it’s been 2 whole years since I last saw you.
+
+But even after all this time and distance,
+nothing has changed — you still mean the same
+(if not more) to me 🫶✨
+
+You’ve always been one of the most genuine,
+comforting, and irreplaceable people in my life.
+
+Every memory with you,
+every late conversation,
+every little moment…
+I still carry all of it in my heart 💌
+
+On your 19th birthday,
+I just want you to know how truly special you are.
+
+You deserve all the happiness,
+success, love, and beautiful things
+this world has to offer 🌙💫
+
+No matter how far we are,
+you’ll always be my person ❤️
+
+I miss you more than I can ever explain…
+and I’m just waiting for the day
+we finally meet again 🥺✨
+
+Happy Birthday once again, Keyuri —
+my forever bestie 💕🎉`;
+
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 45);
+    } else {
+        setTimeout(startSlideshow, 2500);
+    }
+}
+
+function start() {
+    document.getElementById("envelope").style.display = "none";
+    document.getElementById("message").style.display = "block";
+
+    const music = document.getElementById("music");
+    music.volume = 0.7;
+    music.play();
+
+    typeWriter();
+}
+
+// SLIDESHOW
+const images = [
+"pic1.jpg.jpeg",
+"pic2.jpg.jpeg",
+"pic3.jpg.jpeg",
+"pic4.jpg.jpeg",
+"pic5.jpg.jpeg",
+"pic6.jpg.jpeg",
+"pic7.jpg.jpeg",
+"pic8.jpg.jpeg",
+"pic9.jpg.jpeg"
+];
+
+let index = 0;
+let slideshowInterval;
+
+function startSlideshow() {
+    document.getElementById("message").style.display = "none";
+
+    const slideshow = document.getElementById("slideshow");
+    slideshow.style.display = "flex";
+
+    slideshowInterval = setInterval(() => {
+        index = (index + 1) % images.length;
+
+        const slide = document.getElementById("slide");
+        slide.style.opacity = "0";
+
+        setTimeout(() => {
+            slide.src = images[index];
+            slide.style.opacity = "1";
+        }, 400);
+
+    }, 3000);
+
+    setTimeout(showFinalPage, 27000);
+}
+
+// FINAL PAGE
+function showFinalPage() {
+
+    clearInterval(slideshowInterval);
+
+    document.getElementById("slideshow").style.display = "none";
+
+    document.getElementById("finalPage").style.display = "flex";
+
+    document.body.style.background =
+    "url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1920')";
+
+    document.body.style.backgroundSize = "cover";
+}
+
+// HEART MESSAGE
+function readHeart() {
+
+    const heartMessage =
+    "Keyuri, every beat of my heart says your name. Distance means nothing when my heart beats for you. You're not just my bestie — you're my everything. 💕";
+
+    document.getElementById("heartMessage").innerHTML = heartMessage;
+
+    document.getElementById("heartMessage").style.opacity = "1";
+}
+
+</script>
+
+</body>
+</html>
+```
